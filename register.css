@@ -1,0 +1,107 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+background-image: url(Images/farmer2.jpg);
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+min-height: 100vh;
+}
+
+.logo-container{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+.logo{
+    display: flex;
+    flex-direction: column;
+}
+
+.logo h3{
+    margin: 0 0 4px 0;
+    padding-left: 20px;
+    color: white;
+}
+.logo p{
+margin: 0;
+line-height: 1.25;
+padding-left: 30px;
+color: white;
+}
+
+.nav-list button{
+    border: 1px solid white;
+    gap: 30px;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background-color: transparent;
+    cursor: pointer;
+    color: white;
+}
+
+.nav-list a{
+     border: 1px solid white;
+    gap: 30px;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background-color: transparent;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+}
+
+.success-card-container{
+    border: 1px solid white;
+    background-color: white;
+    border-radius: 30px;
+    width: 400px;
+    padding-bottom: 40px;
+    margin-left: 550px;
+
+}
+
+.success-card{
+     width: 100%;
+    text-align: center;
+    letter-spacing: 3px;
+    word-spacing: 6px;
+    margin-top: 50px;
+    color: black;
+    padding: 32px;
+    max-width: 400 auto;
+
+    
+}
+
+.dashboard{
+     display: flex;
+     flex-direction: column;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard a{
+    display: inline-block;
+    background-color: limegreen;
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    width: auto;
+}
+
+.dashboard p{
+    color: black;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}

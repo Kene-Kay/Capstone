@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ICE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body
+  class="min-h-screen flex flex-col text-stone-800 bg-cover bg-center bg-fixed relative"
+  style="background-image: url('https://images.unsplash.com/photo-1500937359365-8b5903738293?auto=format&fit=crop&w=1600&q=80');"
+>
+  <!-- Dark overlay for readability -->
+  <div class="fixed inset-0 bg-stone-950/55 -z-10"></div>
+
+  <!-- Top Navigation -->
+  <header class="flex flex-wrap justify-end items-center gap-3 px-6 md:px-9 py-4">
+    <a href="index.html" class="text-white text-sm font-medium px-4 py-2 rounded-full border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition">
+      Home
+    </a>
+    <a href="#about" class="text-white text-sm font-medium px-4 py-2 rounded-full border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition">
+      About us
+    </a>
+    <a href="#contact" class="text-white text-sm font-medium px-4 py-2 rounded-full border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition">
+      Contact us
+    </a>
+    <a href="#signin" class="text-white text-sm font-medium px-4 py-2 rounded-full border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition">
+      Sign in
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] items-center gap-8 px-5 md:px-10 pb-10">
+    <!-- Left Brand Section -->
+    <section class="flex flex-col items-center text-center text-white p-4">
+      <svg class="w-24 h-24 lg:w-28 lg:h-28 mb-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#22c55e" stroke-width="5" stroke-linecap="round">
+          <line x1="60" y1="12" x2="60" y2="74" />
+          <line x1="60" y1="24" x2="48" y2="14" />
+          <line x1="60" y1="24" x2="72" y2="14" />
+          <line x1="60" y1="38" x2="46" y2="28" />
+          <line x1="60" y1="38" x2="74" y2="28" />
+
+          <line x1="18" y1="36" x2="102" y2="62" />
+          <line x1="29" y1="39" x2="24" y2="25" />
+          <line x1="29" y1="39" x2="18" y2="48" />
+          <line x1="91" y1="59" x2="102" y2="50" />
+          <line x1="91" y1="59" x2="96" y2="73" />
+
+          <line x1="26" y1="74" x2="94" y2="28" />
+          <line x1="36" y1="67" x2="24" y2="63" />
+          <line x1="36" y1="67" x2="39" y2="79" />
+          <line x1="84" y1="35" x2="81" y2="23" />
+          <line x1="84" y1="35" x2="96" y2="39" />
+        </g>
+        <path d="M22 76C38 64 56 68 62 84C46 92 28 88 22 76Z" fill="#16a34a" />
+        <path d="M98 76C82 64 64 68 58 84C74 92 92 88 98 76Z" fill="#4ade80" />
+      </svg>
+
+      <div class="text-3xl font-extrabold tracking-wider mb-2">
+        ICE <span class="text-green-400">HUB</span>
+      </div>
+      <p class="text-base text-white/90 font-medium leading-snug">
+        Storefresh.<br />Grow More
+      </p>
+    </section>
+
+    <!-- Right Form Card -->
+    <section class="bg-white rounded-3xl p-6 sm:p-9 shadow-2xl max-w-xl w-full mx-auto">
+      <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-stone-900">Create Account</h1>
+          <p class="text-xs text-stone-500 mt-1">Join the platform today</p>
+        </div>
+
+        <div class="inline-flex gap-1 bg-stone-100 p-1 rounded-full">
+          <button type="button" class="role-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-green-700 text-white transition">
+            Farmer
+          </button>
+          <button type="button" class="role-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-stone-700 hover:text-stone-900 transition">
+            Attendant
+          </button>
+          <button type="button" class="role-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-stone-700 hover:text-stone-900 transition">
+            Operator
+          </button>
+        </div>
+      </div>
+
+      <form class="space-y-3.5" onsubmit="event.preventDefault(); window.location.href=`register.html`;">
+        <div class="flex items-center bg-stone-100 rounded-xl px-3.5 border border-transparent focus-within:bg-white focus-within:border-green-700 transition">
+          <span class="text-stone-500 mr-2.5">👤</span>
+          <input type="text" placeholder="Full Name" required class="w-full bg-transparent py-3 text-sm outline-none" />
+        </div>
+
+        <div class="flex items-center bg-stone-100 rounded-xl px-3.5 border border-transparent focus-within:bg-white focus-within:border-green-700 transition">
+          <span class="text-stone-500 mr-2.5">📞</span>
+          <input type="tel" placeholder="Phone Number" required class="w-full bg-transparent py-3 text-sm outline-none" />
+        </div>
+
+        <div class="flex items-center bg-stone-100 rounded-xl px-3.5 border border-transparent focus-within:bg-white focus-within:border-green-700 transition">
+          <span class="text-stone-500 mr-2.5">✉️</span>
+          <input type="email" placeholder="Email" required class="w-full bg-transparent py-3 text-sm outline-none" />
+        </div>
+
+        <div class="flex items-center bg-stone-100 rounded-xl px-3.5 border border-transparent focus-within:bg-white focus-within:border-green-700 transition">
+          <span class="text-stone-500 mr-2.5">🔒</span>
+          <input id="pw" type="password" placeholder="Password" required class="w-full bg-transparent py-3 text-sm outline-none" />
+          <button type="button" onclick="const i = document.getElementById('pw'); i.type = i.type === 'password' ? 'text' : 'password'; this.textContent = i.type === 'password' ? 'Show' : 'Hide';" class="text-xs font-semibold text-stone-500 hover:text-stone-800 px-1.5">
+            Show
+          </button>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-stone-500 pt-1 pb-2 cursor-pointer">
+          <input type="checkbox" required class="w-4 h-4 accent-green-700 rounded cursor-pointer" />
+          <span>
+            I agree to the <a href="#terms" class="text-green-700 font-medium hover:underline">Terms &amp; Conditions</a>
+            and <a href="#privacy" class="text-green-700 font-medium hover:underline">Privacy Policy</a>
+          </span>
+        </label>
+
+        <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold text-sm py-3 rounded-full transition cursor-pointer">
+          Sign Up
+        </button>
+
+        <div class="flex items-center gap-3 pt-2 text-[11px] uppercase tracking-wider text-stone-400">
+          <span class="h-px flex-1 bg-stone-200"></span>
+          <span>Or continue with</span>
+          <span class="h-px flex-1 bg-stone-200"></span>
+        </div>
+
+        <div class="flex justify-center gap-7 py-1">
+          <button type="button" aria-label="Continue with Google" class="w-11 h-11 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-50 transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-9.37z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.71-4.96H1.27v3.1C3.24 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.29 14.27c-.24-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.63H1.27A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.27 5.37l4.02-3.1z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.63l4.02 3.1c.95-2.85 3.59-4.96 6.71-4.96z"/>
+            </svg>
+          </button>
+
+          <button type="button" aria-label="Continue with Apple" class="w-11 h-11 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-50 transition cursor-pointer">
+            <svg class="w-5 h-5 fill-stone-900" viewBox="0 0 24 24">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-stone-500">
+          Already have an account? <a href="#login" class="text-green-700 font-semibold hover:underline">Login</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.role-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.role-btn').forEach((b) => {
+          b.className = 'role-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-stone-700 hover:text-stone-900 transition';
+        });
+        btn.className = 'role-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-green-700 text-white transition';
+      });
+    });
+  </script>
+</body>
+</html>
+
+

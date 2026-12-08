@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+    <div class="layout">
+        <div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>ICE VAULT</h1>
+      <p>Storefresh. Grow More</p>
+    </div>
+
+    <nav>
+      <a href="#">🏠 Dashboard</a>
+      <a href="#">📅 Bookings</a>
+      <a href="#">🗄️ My storage</a>
+      <a href="#">💳 Payment</a>
+      <a href="notification.html">🔔 Notifications</a>
+      <a href="#" class="active">👤 Profile</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user">
+        <span class="avatar">MD</span>
+        <div>
+          <strong>Musa Danjuma</strong>
+          <small>Lagos, Nigeria</small>
+        </div>
+      </div>
+      <a href="#">Log Out</a>
+    </div>
+  </aside>
+
+  <main>
+
+      <div class="farmer-pic-head"><img src="Images/dhm4.jpg" alt="picture of a farmer" height="100" , width="100"
+              class="farmer-pic">
+          <h2>Danjuma</h2>
+          <h4>(Farmer)</h4>
+      </div>
+    
+      <div class="contact-sub-container">
+          <div class="circle">
+              <h2>MD</h2>
+          </div>
+    
+      <div class="contact-container">
+    
+          
+              <div class="contact-info">
+                  <h3>Musa Danjuma</h3>
+                  <p>verified farmer</p>
+                  <h4>Contact</h4>
+                  <h4>+234-234-567-908</h4>
+                  <p>LOCATION</p>
+                  <p>LAGOS NIGERIA</p>
+              </div>
+    
+              <div class="contact-2">
+    
+                  <div class="contact-info-2">
+                      <form action="">
+                          <h2>Account Information</h2>
+          
+                          <label for="name">Full Name</label>
+                          <input type="text" id="name" value="Musa Danjuma">
+          
+                          <label for="email">Email</label>
+                          <input type="email" id="email" value="musadanjuma@gmail.com">
+          
+                          <label for="phone">Phone Number</label>
+                          <input type="tel" id="phone" value="+234-621-478-900">
+          
+                          <label for="pw">Change Password</label>
+                          <div class="pw">
+                              <input type="password" id="pw" placeholder="Change Password">
+                              <button type="button" onclick="const p = document.getElementById('pw');
+                              p.type = p.type === 'password'? 'text':'password';"></button>
+          
+                              <div class="actions">
+                                  <button type="submit" class="save">Save Changes</button>
+                              </div>
+          
+                          </div>
+                      </form>
+                  </div>
+              </div>
+              
+              
+          </div>
+      </div>
+  </main>
+
+
+
+    </div>
+    
+
+
+</body>
+
+</html>

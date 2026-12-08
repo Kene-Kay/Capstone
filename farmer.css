@@ -1,0 +1,220 @@
+*{
+    
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(229, 236, 241);
+}
+
+.hello-farmer-container{
+    display: flex;
+    gap: 10px;
+}
+
+img{
+    border: 1px solid green;
+    border-radius: 50px;
+}
+
+.nav-list{
+    display: inline-block;
+    display: flex;
+    margin-left: 700px;
+    gap: 20px;
+}
+
+.nav-list button{
+      border: 1px solid black;
+    gap: 30px;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background-color: transparent;
+    cursor: pointer;
+    color: black;
+}
+
+.nav-list a{
+     border: 1px solid black;
+    gap: 30px;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background-color: transparent;
+    cursor: pointer;
+    color: black;
+    text-decoration: none;
+}
+
+.booking-container{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-left: 5px;
+    padding-right: 10px;
+}
+
+.active-booking-1,
+.active-booking-2,
+.active-booking-3{
+    display: flex;
+    flex-direction: column;
+    min-height: 20px;
+    width: 200px;
+    background-color: aquamarine;
+    border-radius: 20px;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0; 
+       
+}
+
+.active-booking-1 h5,
+.active-booking-2 h5,
+.active-booking-3 h5,
+.active-booking-1 p,
+.active-booking-2 p,
+.active-booking-3 p{
+    margin: 0;
+    font-weight: bold;
+}
+
+.book-coldroom{
+    border: 1px solid rgb(2, 61, 26);
+    width: 100%;
+    padding-left: 20px;
+    margin-top: 20px;
+    border-radius: 30px;
+    background-image: url("Images/Rectangle\ 18.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+    background-position: center;
+    font-size: 24px;
+    font-weight: bold;
+    
+    
+}
+
+.book-coldroom > button{
+    background-color: darkorange;
+    height: 40px;
+    width: 150px;
+    border-radius: 20px;
+}
+
+.booking-card{
+    background-color: white;
+    margin-top: 60px;
+    padding: 10px 16px;
+    width: 800px;
+    
+}
+
+.booking-card-container{
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    padding-top: 10px;
+    flex-grow: 1;
+    
+}
+
+.cold-house{
+    border: none;
+    border-radius: 0;
+    height: 200px;
+    margin-bottom: 40px;
+}
+
+.view-booking-card{
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.view-booking-card .box{
+    height: 40px;
+    width: 40px;
+    border: 4px solid black;    
+}
+
+.view-detail-card a{
+     display: inline-block;
+    background-color: limegreen;
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    width: auto;
+}
+
+.coldroom-image{
+    display: flex;
+    gap: 15px;
+    border: none;
+    margin-bottom: 20px;
+}
+
+.overall-tomato-image-container{
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+.tomato-image-container-1, .tomato-image-container-2{
+    background-color: white;
+    margin: 10px 0 20px 20px;
+    height: 220px;
+    overflow: hidden;
+    
+}
+
+.tomato-image-1, .tomato-image-2{
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tomato-image-1 h4, .tomato-image-2 h4{
+    margin: 0;
+    padding-left: 40px;
+}
+
+.tomato-image-1 p, .tomato-image-2 p{
+    margin: 0;
+    padding-left: 40px;
+}
+
+.tomato-subimage-container-1, .tomato-subimage-container-2{
+    display: flex;
+    align-items: center;   
+}
+
+.tomato-subimage-container-1 ol, .tomato-image-container-2 ol{
+    padding-left: 300px;
+}
+
+
+.tomato-links-container{
+    
+}
+
+.tomato-links a, .tomato-links-2 a{
+    margin: 10px;
+    text-decoration: none;
+    color: darkgreen;
+    padding-left: 130px;
+    padding-right: 5px;
+    display: inline-block;
+}
+
+.tomato-links-container p, h3, .tomato-links-container-2 p, h3{
+    padding-left: 100px;
+}
