@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage</title>
+    <link rel="stylesheet" href="storage.css">
+</head>
+<body>
+    
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <!-- Brand Logo -->
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fa-regular fa-snowflake"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">ICE VAULT</span>
+            <span class="brand-subtitle">COLD STORAGE OPERATIONS</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-section">
+          <span class="nav-label">WORKSPACE</span>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="farmer.html"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a href="booking.html"><i class="fa-regular fa-calendar"></i> Bookings</a>
+            </li>
+            <li class="nav-item active">
+              <a href="#"><i class="fa-solid fa-layer-group"></i> My storage</a>
+            </li>
+            <li class="nav-item">
+              <a href="#"><i class="fa-regular fa-credit-card"></i> Payment</a>
+            </li>
+            <li class="nav-item">
+              <a href="notification.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+            </li>
+            <li class="nav-item">
+              <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar avatar-sm">MD</div>
+          <div class="user-info">
+            <span class="user-name">Musa Danjuma</span>
+            <span class="user-location">Lagos, Nigeria</span>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fa-solid fa-user-xmark"></i> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-greeting">
+          <span class="eyebrow">FARMER WORKSPACE</span>
+          <h2 class="greeting-text">Good morning, Danjuma</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="avatar">MD</div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="content">
+        <!-- Hero Header -->
+        <div class="page-header">
+          <div>
+            <span class="section-tag">MY STORAGE</span>
+            <h1 class="page-title">Your produce at a glance</h1>
+            <p class="page-subtitle">Track every crate, storage day and outstanding fee from one place.</p>
+          </div>
+          <button class="btn-primary" id="findStorageBtn">
+            <i class="fa-solid fa-magnifying-glass"></i> Find more storage
+          </button>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div class="kpi-details">
+              <span class="kpi-label">Produce in storage</span>
+              <span class="kpi-value">174 crates</span>
+              <span class="kpi-meta">Across nearby facilities</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <i class="fa-regular fa-snowflake"></i>
+            </div>
+            <div class="kpi-details">
+              <span class="kpi-label">Active bookings</span>
+              <span class="kpi-value">9</span>
+              <span class="kpi-meta">All temperatures stable</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="kpi-details">
+              <span class="kpi-label">Total storage value</span>
+              <span class="kpi-value">₦256,960</span>
+              <span class="kpi-meta">Current booking fees</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div class="kpi-details">
+              <span class="kpi-label">Next checkout</span>
+              <span class="kpi-value">25 May</span>
+              <span class="kpi-meta">2 days remaining</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Storage Records & Right Sidebar -->
+        <section class="records-layout">
+          <!-- Left Column: Bookings List -->
+          <div class="records-main">
+            <div class="records-header">
+              <div>
+                <span class="section-tag">STORAGE RECORDS</span>
+                <h3 class="section-title">Bookings and produce</h3>
+              </div>
+              <div class="filter-tabs" role="tablist">
+                <button class="tab-btn active" data-filter="active">Active</button>
+                <button class="tab-btn" data-filter="upcoming">Upcoming</button>
+                <button class="tab-btn" data-filter="completed">Completed</button>
+              </div>
+            </div>
+
+            <div class="booking-list" id="bookingList">
+              <!-- Cards rendered dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Right Column: Next Action Card -->
+          <aside class="records-aside">
+            <div class="action-card">
+              <span class="section-tag">NEXT ACTION</span>
+              <h4 class="action-title">Checkout reminder</h4>
+
+              <div class="date-banner">
+                <span class="date-day">25</span>
+                <div class="date-month-wrap">
+                  <span>MAY</span>
+                  <span>FRIDAY</span>
+                </div>
+              </div>
+
+              <p class="action-desc">
+                Your tomatoes at FreshKeep Mile 12 are scheduled for checkout in 2 days.
+              </p>
+
+              <button class="btn-secondary-block" id="viewBookingBtn">View booking</button>
+
+              <hr class="divider" />
+
+              <div class="condition-status">
+                <i class="fa-regular fa-snowflake"></i>
+                <div>
+                  <span class="condition-title">Produce condition</span>
+                  <span class="condition-time">Last checked today at 8:42 AM</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

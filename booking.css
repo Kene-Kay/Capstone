@@ -1,0 +1,128 @@
+.nav-linkss{
+    display: inline-block;
+    display: flex;
+    margin-left: 900px;
+    gap: 20px;
+}
+
+.nav-linkss a{
+     border: 1px solid black;
+    gap: 30px;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background-color: transparent;
+    cursor: pointer;
+    color: black;
+    text-decoration: none;
+}
+
+
+.iv-overlay, .iv-content {
+  --green: #157f3d;
+  --green-dark: #0c3b1e;
+  --mint: #cdeeeb;
+  --panel: #f1f3f5;
+  --line: #e3e6e8;
+  --text: #14211a;
+  --muted: #5d6b64;
+  font-family: inherit; /* change to "Inter", sans-serif if you want the sans look */
+  color: var(--text);
+}
+
+.iv-overlay, .iv-overlay *, .iv-content, .iv-content * { box-sizing: border-box; }
+.iv-overlay[hidden], .iv-modal[hidden], .iv-content [hidden] { display: none !important; }
+
+/* Background page */
+.iv-card { margin-top: 32px; padding: 24px; background: #fff; border-radius: 16px; }
+.iv-muted { color: var(--muted); }
+
+/* Overlay + modal */
+.iv-overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center; padding: 12px;
+  background: rgba(12, 40, 25, .55);
+  backdrop-filter: blur(3px);
+}
+.iv-modal {
+  position: relative;
+  width: min(500px, 100%); max-height: 92vh; overflow-y: auto;
+  padding: 30px; background: #fff; border-radius: 24px;
+  font-size: 13px;
+}
+.iv-modal.iv-center { text-align: center; }
+.iv-modal h2 { margin: 4px 0 6px; font-size: 22px; line-height: 1.2; }
+.iv-eyebrow { margin: 0; color: var(--green); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.iv-sub { margin: 0 0 18px; }
+
+.iv-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: var(--panel); font-size: 22px; cursor: pointer;
+}
+
+/* Progress */
+.iv-progress { display: flex; gap: 6px; margin: 0 44px 22px 0; }
+.iv-progress span { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+.iv-progress[data-filled="1"] span:nth-child(-n+1),
+.iv-progress[data-filled="2"] span:nth-child(-n+2),
+.iv-progress[data-filled="3"] span:nth-child(-n+3) { background: var(--green); }
+
+/* Form controls */
+.iv-modal label { display: block; margin: 14px 0 6px; font-size: 12px; }
+.iv-modal select, .iv-modal input[type="date"], .iv-stepper {
+  width: 100%; height: 46px; padding: 0 14px;
+  border: 1px solid #c7ccd0; border-radius: 10px; background: #fff; font: inherit;
+}
+.iv-stepper { display: flex; align-items: center; padding: 0; overflow: hidden; }
+.iv-stepper input { flex: 1; border: 0; text-align: center; font: inherit; outline: none; }
+.iv-stepper input::-webkit-inner-spin-button { appearance: none; }
+.iv-stepper button { width: 52px; height: 100%; border: 0; background: none; color: var(--green); font-size: 22px; cursor: pointer; }
+.iv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.iv-notice { margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: var(--panel); color: var(--green); font-size: 12px; line-height: 1.5; }
+.iv-notice.iv-error { color: #b42318; background: #fdecea; }
+.iv-notice.iv-bank { color: var(--text); }
+.iv-center .iv-notice { text-align: left; color: var(--text); background: #fff; border: 1px solid var(--line); }
+
+.iv-total-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; margin: 4px 0 14px; border-block: 1px solid var(--line); }
+.iv-total-row strong { color: var(--green); font-size: 17px; }
+
+/* Buttons */
+.iv-btn { height: 48px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
+.iv-btn-primary { background: var(--green); color: #fff; }
+.iv-btn-soft { background: var(--mint); color: var(--green-dark); }
+.iv-btn:disabled { opacity: .5; cursor: not-allowed; }
+.iv-btn.iv-full { width: 100%; }
+.iv-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-top: 10px; }
+.iv-link { display: block; margin: 14px auto 0; border: 0; background: none; color: var(--green); font: inherit; font-size: 14px; cursor: pointer; }
+.iv-overlay :focus-visible { outline: 3px solid #7fd3a0; outline-offset: 2px; }
+
+/* Review */
+.iv-facility { display: flex; gap: 12px; align-items: center; padding: 12px; margin-bottom: 12px; border-radius: 14px; background: var(--panel); }
+.iv-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--green); color: #fff; }
+.iv-details { margin: 0 0 14px; padding: 12px; border-radius: 14px; background: var(--panel); }
+.iv-details div { display: flex; justify-content: space-between; padding: 5px 0; }
+.iv-details dt { margin: 0; } .iv-details dd { margin: 0; }
+
+/* Payment */
+.iv-option { display: flex; gap: 12px; align-items: center; margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.iv-option:has(input:checked) { border: 2px solid var(--green); background: #eef7f0; padding: 11px 13px; }
+.iv-option span { display: grid; gap: 2px; }
+.iv-option small { color: var(--muted); }
+.iv-option input { accent-color: var(--green); margin-left: auto; order: 2; }
+
+/* Confirmations */
+.iv-tick { display: grid; place-items: center; width: 64px; height: 64px; margin: 8px auto 14px; border-radius: 50%; background: var(--green); color: #fff; font-size: 32px; }
+.iv-code { margin: 6px 0 14px; padding: 18px; border: 1px dashed #8fcf63; border-radius: 12px; background: #edf4e8; }
+.iv-code small, .iv-chips small, .iv-dates small { display: block; margin-bottom: 4px; font-size: 11px; }
+.iv-code strong { display: block; color: var(--green); font-size: 26px; letter-spacing: .03em; }
+.iv-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.iv-chips div { padding: 10px 6px; border-radius: 8px; background: #f3f1f9; font-size: 12px; }
+.iv-dates { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 14px; border-radius: 12px; background: var(--green); color: #fff; text-align: left; }
+.iv-dates small { text-transform: uppercase; opacity: .85; }
+.iv-bar { display: flex; justify-content: space-between; margin: 8px 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--panel); color: var(--green); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .iv-modal { animation: pop .18s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+}

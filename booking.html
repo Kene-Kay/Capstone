@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+    <link rel="stylesheet" href="booking.css">
+    <script src="booking.js" defer></script>
+</head>
+<body>
+
+    <div class="nav-linkss">
+                <a href="index.html">Home</a>
+                <a href="storage.html">Storage</a>
+                <a href="notification.html">Notification</a>
+                <a href="profile.html">Profile</a>
+
+            </div>
+    
+
+
+<div class="iv-content">
+  <h1>Bookings</h1>
+  <p class="iv-muted">Reserve cold storage for your produce.</p>
+  <button class="iv-btn iv-btn-primary" data-iv-open="iv-details">Reserve cold space</button>
+
+  <section class="iv-card" id="iv-myStorage" hidden>
+    <h2>My storage</h2>
+    <p id="iv-storageSummary"></p>
+    <button class="iv-btn iv-btn-primary" data-iv-open="iv-extend">Extend storage</button>
+  </section>
+</div>
+
+<!-- ===== PASTE 2: just before </body> in bookings.html ===== -->
+<div class="iv-overlay" id="iv-overlay" hidden>
+
+    <!-- 1. Booking details -->
+    <section class="iv-modal" id="iv-details" role="dialog" aria-labelledby="iv-t-details" hidden>
+      <button class="iv-close" data-iv-close aria-label="Close">&times;</button>
+      <div class="iv-progress" data-filled="1"><span></span><span></span><span></span></div>
+      <p class="iv-eyebrow">Booking details</p>
+      <h2 id="iv-t-details">Reserve space at FreshKeep Mile 12</h2>
+      <p class="iv-sub">Choose what you are storing and how long you need the space.</p>
+
+      <label for="iv-produce">Produce type</label>
+      <select id="iv-produce">
+        <option>Tomatoes</option>
+        <option>Peppers</option>
+        <option>Leafy greens</option>
+      </select>
+
+      <label for="iv-crates">Number of crates</label>
+      <div class="iv-stepper">
+        <button type="button" data-iv-step="iv-crates" data-iv-delta="-1" aria-label="Fewer crates">&minus;</button>
+        <input id="iv-crates" type="number" value="20" min="1">
+        <button type="button" data-iv-step="iv-crates" data-iv-delta="1" aria-label="More crates">+</button>
+      </div>
+
+      <div class="iv-row">
+        <div>
+          <label for="iv-checkIn">Check-in</label>
+          <input id="iv-checkIn" type="date" value="2025-05-20">
+        </div>
+        <div>
+          <label for="iv-checkOut">Check-out</label>
+          <input id="iv-checkOut" type="date" value="2025-05-25">
+        </div>
+      </div>
+
+      <p class="iv-notice" id="iv-availability"></p>
+      <div class="iv-total-row"><span>Estimated total</span><strong data-iv-bind="total"></strong></div>
+      <button class="iv-btn iv-btn-primary iv-full" id="iv-toReview">Review booking</button>
+    </section>
+
+    <!-- 2. Review booking -->
+    <section class="iv-modal" id="iv-review" role="dialog" aria-labelledby="iv-t-review" hidden>
+      <button class="iv-close" data-iv-close aria-label="Close">&times;</button>
+      <div class="iv-progress" data-filled="1"><span></span><span></span><span></span></div>
+      <p class="iv-eyebrow">Review booking</p>
+      <h2 id="iv-t-review">Confirm your storage details</h2>
+      <p class="iv-sub">Check everything before proceeding to payment.</p>
+
+      <div class="iv-facility">
+        <span class="iv-logo">&#10052;</span>
+        <div><strong>FreshKeep Mile 12</strong><br><span class="iv-muted">Mile 12 Market, Lagos</span></div>
+      </div>
+
+      <dl class="iv-details">
+        <div><dt>Produce</dt><dd data-iv-bind="produce"></dd></div>
+        <div><dt>Quantity</dt><dd data-iv-bind="cratesText"></dd></div>
+        <div><dt>Check-in</dt><dd data-iv-bind="checkInISO"></dd></div>
+        <div><dt>Check-out</dt><dd data-iv-bind="checkOutISO"></dd></div>
+        <div><dt>Daily rate</dt><dd data-iv-bind="rate"></dd></div>
+      </dl>
+
+      <div class="iv-total-row"><span>Total storage fee</span><strong data-iv-bind="total"></strong></div>
+      <div class="iv-actions">
+        <button class="iv-btn iv-btn-soft" data-iv-go="iv-details">Edit details</button>
+        <button class="iv-btn iv-btn-primary" data-iv-go="iv-payment">Proceed to payment</button>
+      </div>
+    </section>
+
+    <!-- 3. Payment -->
+    <section class="iv-modal" id="iv-payment" role="dialog" aria-labelledby="iv-t-pay" hidden>
+      <button class="iv-close" data-iv-close aria-label="Close">&times;</button>
+      <div class="iv-progress" data-filled="2"><span></span><span></span><span></span></div>
+      <p class="iv-eyebrow">Payment</p>
+      <h2 id="iv-t-pay">Choose how to pay</h2>
+      <p class="iv-sub">Your total is <span data-iv-bind="total"></span>.</p>
+
+      <label class="iv-option"><input type="radio" name="pay" value="bank" checked>
+        <span><strong>Bank transfer</strong><small>Confirm instantly with your reference</small></span></label>
+      <label class="iv-option"><input type="radio" name="pay" value="cash">
+        <span><strong>Cash at facility</strong><small>Operator records payment on arrival</small></span></label>
+      <label class="iv-option"><input type="radio" name="pay" value="card">
+        <span><strong>Card &middot; test gateway</strong><small>Secure test-mode card payment</small></span></label>
+
+      <div class="iv-notice iv-bank" id="iv-bankDetails">
+        <strong>ICE VAULT</strong><br>0123456789 &middot; Providus Bank<br>Use your phone number as reference
+      </div>
+
+      <div class="iv-actions">
+        <button class="iv-btn iv-btn-soft" data-iv-go="iv-review">Back</button>
+        <button class="iv-btn iv-btn-primary" id="iv-payBtn" data-iv-go="iv-confirmed"></button>
+      </div>
+    </section>
+
+    <!-- 4. Booking confirmed -->
+    <section class="iv-modal iv-center" id="iv-confirmed" role="dialog" aria-labelledby="iv-t-done" hidden>
+      <button class="iv-close" data-iv-close aria-label="Close">&times;</button>
+      <div class="iv-progress" data-filled="3"><span></span><span></span><span></span></div>
+      <div class="iv-tick">&#10003;</div>
+      <p class="iv-eyebrow">Booking confirmed</p>
+      <h2 id="iv-t-done">Your cold space is ready</h2>
+      <p class="iv-sub">Show this code when you arrive. We have also sent it to your phone by SMS.</p>
+
+      <div class="iv-code"><small>Booking code</small><strong>CR-1105-M12</strong></div>
+      <div class="iv-chips">
+        <div><small>Facility</small>FreshKeep Mile 12</div>
+        <div><small>Quantity</small><span data-iv-bind="cratesText"></span></div>
+        <div><small>Amount</small><span data-iv-bind="total"></span></div>
+      </div>
+      <button class="iv-btn iv-btn-primary iv-full" id="iv-viewStorage">View booking in My Storage</button>
+    </section>
+
+    <!-- 5. Extend storage -->
+    <section class="iv-modal" id="iv-extend" role="dialog" aria-labelledby="iv-t-ext" hidden>
+      <button class="iv-close" data-iv-close aria-label="Close">&times;</button>
+      <p class="iv-eyebrow">Extend storage</p>
+      <h2 id="iv-t-ext">Keep your produce longer</h2>
+      <p class="iv-sub">Additional capacity is available after your current checkout date.</p>
+
+      <label for="iv-extDays">Extra days</label>
+      <div class="iv-stepper">
+        <button type="button" data-iv-step="iv-extDays" data-iv-delta="-1" aria-label="Fewer days">&minus;</button>
+        <input id="iv-extDays" type="number" value="2" min="1" max="14">
+        <button type="button" data-iv-step="iv-extDays" data-iv-delta="1" aria-label="More days">+</button>
+      </div>
+
+      <p class="iv-notice" id="iv-extNotice"></p>
+      <div class="iv-total-row"><span>Additional fees</span><strong data-iv-bind="extFee"></strong></div>
+      <div class="iv-actions">
+        <button class="iv-btn iv-btn-soft" data-iv-close>Cancel</button>
+        <button class="iv-btn iv-btn-primary" id="iv-confirmExt">Confirm extension</button>
+      </div>
+    </section>
+
+    <!-- 6. Extension confirmed -->
+    <section class="iv-modal iv-center" id="iv-extended" role="dialog" aria-labelledby="iv-t-extdone" hidden>
+      <button class="iv-close" data-iv-close aria-label="Close">&times;</button>
+      <div class="iv-tick">&#10003;</div>
+      <p class="iv-eyebrow">Storage extended</p>
+      <h2 id="iv-t-extdone">Your new checkout date is confirmed</h2>
+      <p class="iv-sub" data-iv-bind="extAdded"></p>
+
+      <div class="iv-dates">
+        <div><small>Previous checkout</small><span data-iv-bind="extPrev"></span></div>
+        <div><small>New checkout</small><span data-iv-bind="extNew"></span></div>
+      </div>
+      <div class="iv-bar"><span>Extension confirmed</span><span data-iv-bind="extPlus"></span></div>
+
+      <dl class="iv-details">
+        <div><dt>Booking code</dt><dd>CR-1105-M12</dd></div>
+        <div><dt>Facility</dt><dd>FreshKeep Mile 12</dd></div>
+        <div><dt>Quantity</dt><dd data-iv-bind="cratesText"></dd></div>
+        <div><dt>Additional fee</dt><dd data-iv-bind="extFee"></dd></div>
+      </dl>
+
+      <p class="iv-notice"><strong>Confirmation sent by SMS</strong><br>Your updated checkout details are on their way.</p>
+      <button class="iv-btn iv-btn-primary iv-full" id="iv-viewUpdated">View updated storage</button>
+      <button class="iv-link" data-iv-close>Done</button>
+    </section>
+
+  </div>
+</body>
+</html>
