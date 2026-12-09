@@ -1,3 +1,8 @@
+body{
+  font-family: sans-serif;
+}
+
+
 .nav-linkss{
     display: inline-block;
     display: flex;

@@ -39,6 +39,12 @@ h1, h2, h3, h4 {
   min-height: 100vh;
 }
 
+span{
+  font-weight: bold;
+  font-size: 30px;
+  color: gray;
+}
+
 /* Sidebar */
 .sidebar {
   width: 240px;

@@ -1,6 +1,6 @@
 *{
     box-sizing: border-box;
-    
+    font-family: sans-serif;
 }
 
 body{
@@ -10,6 +10,8 @@ background-repeat: no-repeat;
 background-position: center;
 min-height: 100vh;
 }
+
+
 
 .logo-container{
     display: flex;

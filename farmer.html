@@ -14,11 +14,11 @@
     <div class="hello-farmer-container">
         <img src="Images/dhm4.jpg" alt="Farmer" height="100" , width="100">
 
-        <div>
-            <h2>Hello, Danjuma!</h2>
+        <div class="Welcome">
+            Welcome, <span class="userName"></span>!
             <p>Here's what is happening with your cold storage</p>
             <div>
-                <i class="ph ph-bell-ringing"></i>
+                
             </div>
         </div>
 
@@ -160,10 +160,13 @@
     </div>
 
 
-
-
-
-
+<script>
+  const name = localStorage.getItem("userName") || "";
+  document.querySelectorAll(".userName").forEach(el => {
+    el.textContent = name;
+  });
+</script>
+</script>
 
 
 

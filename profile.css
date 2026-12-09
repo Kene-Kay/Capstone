@@ -1,5 +1,6 @@
 body{
     background-color: rgb(229, 249, 249);
+    font-family: sans-serif;
 }
 
 .farmer-pic-head{
@@ -11,12 +12,27 @@ body{
     height: 70px;
 }
 
+span{
+  font-size: 40px;
+  color: gray;
+}
+
+.logout{
+    display: inline-block;
+    background-color: limegreen;
+    color: white;
+    border: 1px solid white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
 .farmer-pic-head h2{
     margin: 0;
     padding-left: 20px;
-    font-size: 48px;
-    
-    
+    font-size: 48px;        
 }
 
 .farmer-pic-head h4{

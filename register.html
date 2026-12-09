@@ -32,7 +32,7 @@
         <div class="success-card">
            <H1>Registration Successful !!</H1>
            <p>Welcome to ICE VAULT.</p>
-           <p>Musa Danjuma!</p>
+           <span id="userName"></span>
         </div>
     
         <div class="dashboard">
@@ -41,7 +41,9 @@
         </div>
     </div>
 
-
+<script>
+    document.getElementById("userName").textContent=localStorage.getItem("userName") ||"";
+</script>
     
 </body>
 </html>

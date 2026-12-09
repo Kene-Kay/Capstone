@@ -86,10 +86,10 @@
         </div>
       </div>
 
-      <form class="space-y-3.5" onsubmit="event.preventDefault(); window.location.href=`register.html`;">
+      <form id="signupForm" class="space-y-3.5">
         <div class="flex items-center bg-stone-100 rounded-xl px-3.5 border border-transparent focus-within:bg-white focus-within:border-green-700 transition">
           <span class="text-stone-500 mr-2.5">👤</span>
-          <input type="text" placeholder="Full Name" required class="w-full bg-transparent py-3 text-sm outline-none" />
+          <input id="fullName" type="text" placeholder="Full Name" required class="w-full bg-transparent py-3 text-sm outline-none" />
         </div>
 
         <div class="flex items-center bg-stone-100 rounded-xl px-3.5 border border-transparent focus-within:bg-white focus-within:border-green-700 transition">
@@ -162,6 +162,14 @@
       });
     });
   </script>
+   <script>
+   document.getElementById("signupForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    localStorage.setItem("userName", document.getElementById("fullName").value);
+    window.location.href = "verify.html";
+  });
+      
+   </script>
 </body>
 </html>
 

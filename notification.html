@@ -1,22 +1,63 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notification</title>
-    <link rel="stylesheet" href="notification.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | ICE VAULT</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="notification.css">
 </head>
 <body>
-    <div class="farmer-pic-container">
-        <img src="Images/dhm4.jpg" alt="Farmers picture" height="100", width="100" class="farmer-pic">
-        <h2>Danjuma</h2>
-        <h4>(farmer)</h4>
-    </div>
+  <div class="layout">
 
-    <div class="notification-bar">
-        <h4>Notifications</h3>
-        <h2>3 cold rooms available</h2>
-        <p>20 crates 2026-12-10 to 2026-12-30</p>
-    </div>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-name"><i class="ph-fill ph-snowflake"></i> ICE VAULT</div>
+        <p class="tagline">Storefresh.Grow More</p>
+      </div>
+
+      <nav class="nav">
+        <a href="farmer.html"><i class="ph ph-squares-four"></i> Dashboard</a>
+        <a href="booking.html"><i class="ph ph-calendar-blank"></i> Bookings</a>
+        <a href="storage.html"><i class="ph ph-stack"></i> My storage</a>
+        <a href="payment.html"><i class="ph ph-wallet"></i> Payment</a>
+        <a href="notification.html" class="active" aria-current="page"><i class="ph-fill ph-bell"></i> Notifications</a>
+        <a href="profile.html"><i class="ph ph-user"></i> Profile</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <span class="initials" id="sideInitials"></span>
+          <div>
+            <strong class="userName"></strong>
+            <small>Lagos, Nigeria</small>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="logout"><i class="ph ph-sign-out"></i> Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <span class="initials big" id="topInitials"></span>
+        <h2><span class="userName"></span> <span class="role">(farmer)</span></h2>
+      </header>
+
+      <section class="panel">
+        <p class="label">Notifications</p>
+        <h1 id="roomCount"></h1>
+        <p class="request" id="requestInfo"></p>
+
+        <div class="room-list" id="roomList"></div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="notification.js"></script>
 </body>
 </html>

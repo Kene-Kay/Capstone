@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify | ICE VAULT</title>
+  <style>
+    body { margin:0; min-height:100vh; display:flex; align-items:center;
+           justify-content:center; font-family:Arial,sans-serif; background:#2f4f2f; }
+    .card { background:#fff; border-radius:24px; padding:40px; text-align:center; width:340px; }
+    .boxes { display:flex; gap:8px; justify-content:center; margin:20px 0; }
+    .boxes input { width:40px; height:48px; text-align:center; font-size:20px;
+                   border:none; border-radius:10px; background:#ddd; }
+    button { width:100%; padding:12px; border:none; border-radius:999px;
+             background:#17803d; color:#fff; font-size:15px; cursor:pointer; }
+    #msg { color:red; font-size:13px; min-height:18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Enter the 6-digit code</h3>
+    <div class="boxes">
+      <input maxlength="1" class="code-box" inputmode="numeric">
+      <input maxlength="1" class="code-box" inputmode="numeric">
+      <input maxlength="1" class="code-box" inputmode="numeric">
+      <input maxlength="1" class="code-box" inputmode="numeric">
+      <input maxlength="1" class="code-box" inputmode="numeric">
+      <input maxlength="1" class="code-box" inputmode="numeric">
+    </div>
+    <p id="msg"></p>
+    <button id="verifyBtn">Verify</button>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll(".code-box");
+
+    boxes.forEach((box, i) => {
+      box.addEventListener("input", () => {
+        if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+      });
+    });
+
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const code = Array.from(boxes).map(b => b.value).join("");
+      if (code === "123456") {
+        window.location.href = "register.html";
+      } else {
+        document.getElementById("msg").textContent = "Invalid code. Try again.";
+      }
+    });
+  </script>
+</body>
+</html>

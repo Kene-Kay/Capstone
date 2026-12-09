@@ -28,13 +28,13 @@
 
     <div class="sidebar-footer">
       <div class="user">
-        <span class="avatar">MD</span>
+        <span class="avatar"></span>
         <div>
-          <strong>Musa Danjuma</strong>
+          <span class="userName"></span>
           <small>Lagos, Nigeria</small>
         </div>
       </div>
-      <a href="#">Log Out</a>
+      <a class="logout" href="index.html">Log Out</a>
     </div>
   </aside>
 
@@ -42,23 +42,23 @@
 
       <div class="farmer-pic-head"><img src="Images/dhm4.jpg" alt="picture of a farmer" height="100" , width="100"
               class="farmer-pic">
-          <h2>Danjuma</h2>
+          <span class="userName"></span>
           <h4>(Farmer)</h4>
       </div>
     
       <div class="contact-sub-container">
           <div class="circle">
-              <h2>MD</h2>
+              <h2>KN</h2>
           </div>
     
       <div class="contact-container">
     
           
               <div class="contact-info">
-                  <h3>Musa Danjuma</h3>
+                  <span class="userName"></span>
                   <p>verified farmer</p>
                   <h4>Contact</h4>
-                  <h4>+234-234-567-908</h4>
+                  <h4>+234-123-456-789</h4>
                   <p>LOCATION</p>
                   <p>LAGOS NIGERIA</p>
               </div>
@@ -70,13 +70,13 @@
                           <h2>Account Information</h2>
           
                           <label for="name">Full Name</label>
-                          <input type="text" id="name" value="Musa Danjuma">
+                          <input type="text" id="name" value="Kaycee Naija">
           
                           <label for="email">Email</label>
-                          <input type="email" id="email" value="musadanjuma@gmail.com">
+                          <input type="email" id="email" value="Kaycee@gmail.com">
           
                           <label for="phone">Phone Number</label>
-                          <input type="tel" id="phone" value="+234-621-478-900">
+                          <input type="tel" id="phone" value="+234-123-456-789">
           
                           <label for="pw">Change Password</label>
                           <div class="pw">
@@ -102,6 +102,12 @@
 
     </div>
     
+    <script>
+  const name = localStorage.getItem("userName") || "";
+  document.querySelectorAll(".userName").forEach(el => {
+    el.textContent = name;
+  });
+</script>
 
 
 </body>

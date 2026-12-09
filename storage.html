@@ -52,9 +52,9 @@
       <!-- User Profile Footer -->
       <div class="sidebar-footer">
         <div class="user-profile">
-          <div class="avatar avatar-sm">MD</div>
+          <div class="avatar avatar-sm">KN</div>
           <div class="user-info">
-            <span class="user-name">Musa Danjuma</span>
+            <span class="user-name">Kaycee Naija</span>
             <span class="user-location">Lagos, Nigeria</span>
           </div>
         </div>
@@ -70,14 +70,14 @@
       <header class="topbar">
         <div class="topbar-greeting">
           <span class="eyebrow">FARMER WORKSPACE</span>
-          <h2 class="greeting-text">Good morning, Danjuma</h2>
+          Good Morning, <span class="userName"></span>
         </div>
         <div class="topbar-actions">
           <button class="icon-btn" aria-label="Notifications">
             <i class="fa-solid fa-bell"></i>
             <span class="notification-dot"></span>
           </button>
-          <div class="avatar">MD</div>
+          <div class="avatar">KN</div>
         </div>
       </header>
 
@@ -200,5 +200,11 @@
   </div>
 
   <script src="script.js"></script>
+   <script>
+  const name = localStorage.getItem("userName") || "";
+  document.querySelectorAll(".userName").forEach(el => {
+    el.textContent = name;
+  });
+</script>
 </body>
 </html>
