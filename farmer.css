@@ -208,7 +208,7 @@ img{
 
 
 .tomato-links-container{
-    
+    gap: 0;
 }
 
 .tomato-links a, .tomato-links-2 a{
