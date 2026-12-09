@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICE VAULT — Operator Workspace</title>
+<link rel="icon" href="assets/icons/logo-mark.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<!-- Material Design icons (Apache 2.0), inlined so the page works from file:// -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z"></path></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 18H4V8h16z"></path></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2m-5 12H9v-2h6zm5-7H4V4h16z"></path></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7M2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2m4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3z"></path></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"></path></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"></path></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3zm0 4h2v-2H3zm0-8h2V7H3zm4 4h14v-2H7zm0 4h14v-2H7zM7 7v2h14V7z"></path></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"></path></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2m6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"></path></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"></path></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M19 13H5v-2h14z"></path></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-6h2zm0-8h-2V7h2z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"></path></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4zM3 6v2h18V6zm3 7h12v-2H6z"></path></symbol>
+</svg>
+
+<!-- ============ AUTHENTICATION ============ -->
+<div class="auth" id="auth-shell" hidden>
+  <aside class="auth-brand">
+    <a class="logo logo-lg" href="#/signin">
+      <img src="assets/icons/logo-mark.png" alt="" width="34" height="36">
+      <span><strong>ICE VAULT</strong><small>OPERATOR WORKSPACE</small></span>
+    </a>
+    <p class="headline">A better home for<br>your cold storage<br>operations.</p>
+    <p class="lead">Register facilities, manage bookings and keep every ton<br class="wide"> accounted for — all in one workspace.</p>
+    <ul class="features">
+      <li><svg><use href="#i-snow"/></svg>Manage verified facilities</li>
+      <li><svg><use href="#i-calendar"/></svg>Stay on top of every booking</li>
+      <li><svg><use href="#i-box"/></svg>Monitor capacity with confidence</li>
+    </ul>
+    <p class="auth-footer">ICE VAULT &nbsp;/&nbsp; Cold storage, connected.</p>
+  </aside>
+
+  <main class="auth-main">
+    <section class="view view-register" data-view="register" data-title="Create operator account">
+      <h1>Create operator account</h1>
+      <p class="sub sub-sm">Join ICE VAULT to register and manage your cold storage facilities.</p>
+      <div class="roles" role="radiogroup" aria-label="Account type">
+        <button type="button" role="radio" aria-checked="false">Farmer/trader</button>
+        <button type="button" role="radio" aria-checked="false">Attendant</button>
+        <button type="button" role="radio" aria-checked="true">Operator</button>
+      </div>
+      <form id="register-form" novalidate>
+        <label class="field"><span>Full name</span><input name="fullName" autocomplete="name" placeholder="e.g. Amina Yusuf" data-rule="name"></label>
+        <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" data-rule="phone"></label>
+        <label class="field"><span>Email address</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" data-rule="email"></label>
+        <div class="field has-eye"><label for="reg-pass">Password</label><input id="reg-pass" name="password" type="password" autocomplete="new-password" placeholder="Create a secure password" data-rule="newPassword">
+          <button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button></div>
+        <label class="terms"><input type="checkbox" name="terms" checked data-rule="terms"><svg><use href="#i-check-circle"/></svg><span>I agree to the <button type="button" class="inline-link" data-action="terms">Terms &amp; Conditions</button> and <button type="button" class="inline-link" data-action="privacy">Privacy Policy</button>.</span></label>
+        <button class="btn btn-primary btn-block">Register account</button>
+      </form>
+      <p class="switch">Already have an account? <a href="#/signin">Sign in</a></p>
+      <div class="social"></div>
+    </section>
+
+    <section class="view view-signin" data-view="signin" data-title="Welcome back">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to your operator workspace.</p>
+      <form id="signin-form" novalidate>
+        <label class="field"><span>Phone number or email</span><input name="identity" autocomplete="username" placeholder="e.g. you@company.com" data-rule="identity"></label>
+        <div class="field has-eye"><label for="in-pass">Password</label><input id="in-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" data-rule="password">
+          <button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button></div>
+        <button type="button" class="text-btn forgot" data-action="forgot">Forgot password?</button>
+        <button class="btn btn-primary btn-block">Sign in</button>
+      </form>
+      <p class="switch">Don’t have an account? <a href="#/register">Register</a></p>
+      <div class="social"></div>
+    </section>
+
+    <section class="view view-verify" data-view="verify" data-title="Verify your account">
+      <svg class="verify-mark"><use href="#i-check-circle"/></svg>
+      <h1>Verify your account</h1>
+      <p class="sub">Enter the 6-digit code sent to your registered phone number or<br class="wide"> email.</p>
+      <form id="otp-form" novalidate>
+        <div class="otp" role="group" aria-label="6-digit verification code"></div>
+        <p class="resend"><span id="resend-wait">Resend code in <time id="resend-time">00:24</time></span><button type="button" class="text-btn" id="resend-btn" hidden>Resend code</button></p>
+        <button class="btn btn-primary btn-block">Verify account</button>
+      </form>
+      <a class="back-link" href="#/signin"><svg><use href="#i-back"/></svg>Back to sign in</a>
+    </section>
+  </main>
+</div>
+
+<!-- ============ WORKSPACE ============ -->
+<div class="app" id="app-shell" hidden>
+  <a class="skip" href="#main" data-action="skip">Skip to content</a>
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <a class="logo logo-sm" href="#/dashboard"><img src="assets/icons/logo-mark.png" alt="" width="32" height="34"><span><strong>ICE VAULT</strong><small>OPERATOR WORKSPACE</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <a href="#/dashboard" data-nav="dashboard"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="#/facility" data-nav="facility"><svg><use href="#i-snow"/></svg>Facilities</a>
+      <a href="#/bookings" data-nav="bookings"><svg><use href="#i-calendar"/></svg>Bookings</a>
+      <a href="#/occupancy" data-nav="inventory"><svg><use href="#i-box"/></svg>Inventory</a>
+      <button type="button" data-action="reports"><svg><use href="#i-list"/></svg>Reports</button>
+      <a href="#/capacity" data-nav="settings"><svg><use href="#i-edit"/></svg>Settings</a>
+    </nav>
+    <div class="active-facility"><small>ACTIVE FACILITY</small><strong>Riverside Cold Storage</strong><span>Port Harcourt, Rivers State</span></div>
+    <button type="button" class="account" data-menu="account" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-person"/></svg><span><strong>Operator account</strong><small>Manage your workspace</small></span></button>
+  </aside>
+  <div class="scrim" data-action="close-nav" hidden></div>
+
+  <header class="topbar">
+    <button type="button" class="icon-btn menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-action="toggle-nav"><svg><use href="#i-menu"/></svg></button>
+    <div class="topbar-title"><strong>Riverside Cold Storage</strong><span>Operator workspace</span></div>
+    <button type="button" class="icon-btn bell" aria-label="Notifications" data-menu="notifications" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-bell"/></svg></button>
+    <button type="button" class="icon-btn user" aria-label="Account menu" data-menu="account" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-person"/></svg></button>
+  </header>
+
+  <main class="main" id="main" tabindex="-1">
+    <!-- Register facility -->
+    <section class="view" data-view="register-facility" data-nav-key="facility" data-title="Register facility">
+      <header class="page-head"><p class="eyebrow">FACILITY ONBOARDING</p><h1>Register facility</h1><p class="page-sub">Add your cold room facility to the platform. Clear details help farmers find the right storage.</p></header>
+      <div class="split">
+        <form class="card facility-form" id="facility-form" novalidate>
+          <h2>Facility details</h2><p class="hint">Use the facility’s public name and physical location.</p>
+          <div class="pair">
+            <label class="field"><span>Facility name *</span><input name="name" placeholder="e.g. Riverside Cold Storage" data-rule="required"></label>
+            <label class="field"><span>Location *</span><input name="location" placeholder="e.g. Port Harcourt, Rivers State" data-rule="required"></label>
+          </div>
+          <div class="pair pair-help">
+            <div><label class="field"><span>Total capacity (tons) *</span><input name="capacity" inputmode="decimal" placeholder="e.g. 100" data-rule="positive"></label><p class="help">Maximum storage capacity in metric tons.</p></div>
+            <div><label class="field"><span>Storage price (₦ / week) *</span><input name="price" inputmode="decimal" placeholder="e.g. 15,000" data-rule="positive"></label><p class="help">Enter the weekly storage rate in NGN.</p></div>
+          </div>
+          <label class="field"><span>Description (optional)</span><input name="description" placeholder="Describe access, storage conditions and any handling requirements."></label>
+          <div class="upload" id="dropzone">
+            <svg class="upload-plus"><use href="#i-add"/></svg>
+            <strong>Add facility photos</strong>
+            <p>JPG or PNG · Show the exterior, cold room and loading area.</p>
+            <button type="button" class="btn btn-outline" data-action="browse"><svg><use href="#i-add"/></svg>Browse files</button>
+            <input type="file" id="photos" accept="image/jpeg,image/png" multiple hidden>
+            <ul class="previews" aria-live="polite"></ul>
+          </div>
+          <div class="actions"><a class="btn btn-outline btn-cancel" href="#/dashboard">Cancel</a><button class="btn btn-primary btn-submit"><svg><use href="#i-forward"/></svg>Submit for verification</button></div>
+        </form>
+        <div class="stack">
+          <aside class="card card-mint checklist"><h3>Before you submit</h3><ul>
+            <li><svg><use href="#i-check-circle"/></svg>Check the facility name and location.</li>
+            <li><svg><use href="#i-check-circle"/></svg>Use capacity in tons and weekly pricing in naira.</li>
+            <li><svg><use href="#i-check-circle"/></svg>Add clear photos of the actual facility.</li></ul></aside>
+          <aside class="card next"><h3>What happens next</h3><p>Your facility details are submitted for review. You’ll be notified once verification is complete.</p><small>Required fields are marked with *.</small></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verification status -->
+    <section class="view" data-view="verification" data-nav-key="facility" data-title="Facility verification">
+      <header class="page-head no-sub"><p class="eyebrow">FACILITY ONBOARDING</p><h1>Facility verification</h1></header>
+      <div class="card status">
+        <svg class="status-icon"><use href="#i-info"/></svg>
+        <h2>Verification in progress</h2>
+        <p class="status-sub">Your facility details have been submitted and are under review.</p>
+        <ol class="steps">
+          <li><svg><use href="#i-check-circle"/></svg><strong>Submitted</strong><span>Facility details received</span></li>
+          <li aria-current="step"><svg><use href="#i-info"/></svg><strong>Under review</strong><span>Verification in progress</span></li>
+          <li class="pending"><svg><use href="#i-snow"/></svg><strong>Ready to operate</strong><span>After verification is complete</span></li>
+        </ol>
+        <p class="note-mint">You’ll be notified once verification is complete.</p>
+        <a class="btn btn-primary btn-dash" href="#/dashboard"><svg><use href="#i-back"/></svg>Back to dashboard</a>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="view" data-view="dashboard" data-nav-key="dashboard" data-title="Dashboard">
+      <header class="page-head"><p class="eyebrow">OPERATOR WORKSPACE</p><h1>Dashboard</h1><p class="page-sub">Welcome back, Operator. Here’s an overview of your facilities and bookings.</p></header>
+      <div class="stats stats-4">
+        <article class="card stat"><p>Bookings this month</p><strong>248</strong><small>↑ 12% from the previous month</small></article>
+        <article class="card stat"><p>Total capacity</p><strong><span data-bind="capacity">100</span> tons</strong><small>Riverside Cold Storage</small></article>
+        <article class="card stat"><p>Occupied</p><strong><span data-bind="percent">75</span>%</strong><small>75 of <span data-bind="capacity">100</span> tons currently occupied</small></article>
+        <article class="card stat"><p>Available</p><strong><span data-bind="available">25</span> tons</strong><small><span data-bind="freePercent">25</span>% of storage capacity</small></article>
+      </div>
+      <div class="quick">
+        <a class="btn btn-outline" href="#/facility"><svg><use href="#i-snow"/></svg>Manage facility</a>
+        <a class="btn btn-outline" href="#/bookings"><svg><use href="#i-calendar"/></svg>View bookings</a>
+        <a class="btn btn-outline" href="#/occupancy"><svg><use href="#i-box"/></svg>Check inventory</a>
+        <button type="button" class="btn btn-outline" data-action="reports"><svg><use href="#i-list"/></svg>View reports</button>
+      </div>
+      <div class="split">
+        <article class="card facilities">
+          <div class="card-head"><h2>Your facilities</h2><a class="text-btn view-all" href="#/facility"><svg><use href="#i-forward"/></svg>View all</a></div>
+          <div class="facility-row">
+            <img src="assets/images/riverside-cold-storage-card.png" alt="Riverside Cold Storage buildings" width="264" height="180">
+            <div><span class="badge badge-green">Active</span><h3>Riverside Cold Storage</h3><p class="muted">Port Harcourt, Rivers State</p><p class="cap">Capacity: <span data-bind="capacity">100</span> tons</p><a class="text-btn open" href="#/facility"><svg><use href="#i-forward"/></svg>Open facility</a></div>
+          </div>
+        </article>
+        <article class="card occupancy-mini">
+          <h3>Storage occupancy</h3><strong class="big"><span data-bind="percent">75</span>%</strong>
+          <p class="hint">75 / <span data-bind="capacity">100</span> tons currently occupied</p>
+          <div class="bar" role="img" aria-label="Storage occupancy"><i data-fill></i></div>
+          <dl><div><dt>Occupied</dt><dd>75 tons</dd></div><div><dt>Available</dt><dd><span data-bind="available">25</span> tons</dd></div></dl>
+          <a class="text-btn" href="#/occupancy"><svg><use href="#i-forward"/></svg>View occupancy</a>
+        </article>
+      </div>
+      <article class="card recent"><h3>Recent bookings</h3>
+        <div class="table-wrap"><table><thead><tr><th>Booking</th><th>Produce</th><th>Quantity</th><th>Date</th><th>Status</th></tr></thead><tbody id="recent-rows"></tbody></table></div>
+      </article>
+    </section>
+
+    <!-- Facility overview -->
+    <section class="view" data-view="facility" data-nav-key="facility" data-title="Facility overview">
+      <header class="page-head"><p class="eyebrow">OPERATOR WORKSPACE</p><h1>Facility overview</h1><p class="page-sub">Review your facility’s profile, storage conditions and day-to-day performance.</p></header>
+      <article class="card hero">
+        <img src="assets/images/riverside-cold-storage.png" alt="Riverside Cold Storage buildings" width="440" height="240">
+        <div><span class="badge badge-green">Verified</span><h2>Riverside Cold Storage</h2>
+          <p class="place"><svg><use href="#i-pin"/></svg>Port Harcourt, Rivers State</p>
+          <p class="specs"><span data-bind="capacity">100</span> tons capacity &nbsp;·&nbsp; <span data-bind="temp">0°C–5°C</span> temperature range</p>
+          <p class="rate">Storage rate: <span data-bind="rate">₦15,000 / week</span></p>
+          <div class="actions"><a class="btn btn-primary btn-manage" href="#/capacity"><svg><use href="#i-edit"/></svg>Manage facility</a><a class="btn btn-outline btn-bookings" href="#/bookings"><svg><use href="#i-calendar"/></svg>View bookings</a></div>
+        </div>
+      </article>
+      <div class="tabs facility-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="details">Details</button>
+        <a role="tab" aria-selected="false" href="#/capacity">Settings</a>
+        <button type="button" role="tab" aria-selected="false" data-tab="activity">Activity</button>
+      </div>
+      <div class="split" data-panel="details">
+        <article class="card details"><h2>Storage details</h2><dl>
+          <div><dt>Capacity</dt><dd><span data-bind="capacity">100</span> tons</dd></div>
+          <div><dt>Storage rate</dt><dd data-bind="rate">₦15,000 / week</dd></div>
+          <div><dt>Accepted produce</dt><dd data-bind="published">Tomatoes, Lettuce, Maize</dd></div>
+          <div><dt>Temperature range</dt><dd data-bind="temp">0°C–5°C</dd></div></dl></article>
+        <article class="card card-mint current"><h3>Current occupancy</h3><strong class="big">75 / <span data-bind="capacity">100</span> tons</strong><div class="bar"><i data-fill></i></div><p><span data-bind="available">25</span> tons available for storage.</p><a class="btn btn-outline btn-block" href="#/availability"><svg><use href="#i-calendar"/></svg>Manage availability</a></article>
+      </div>
+      <article class="card activity" data-panel="activity" hidden><h2>Activity</h2><ul id="activity-list"></ul></article>
+    </section>
+
+    <!-- Settings: capacity -->
+    <section class="view" data-view="capacity" data-nav-key="settings" data-title="Storage capacity">
+      <header class="page-head"><p class="eyebrow">FACILITY SETTINGS</p><h1>Storage capacity</h1><p class="page-sub crumbs"><a href="#/facility">Riverside Cold Storage</a><span>/</span>Facility settings</p></header>
+      <div class="settings"><nav class="card settings-nav" data-active="capacity"></nav>
+        <form class="card panel p-capacity" id="capacity-form" novalidate><h2>Set storage capacity</h2><p class="panel-sub">This is the maximum amount of produce your facility can store.</p>
+          <div class="stepper"><button type="button" class="round" data-step="-1" aria-label="Decrease capacity"><svg><use href="#i-minus"/></svg></button>
+            <label class="field"><span>Total storage capacity (tons)</span><input name="capacity" inputmode="numeric" data-rule="capacity"></label>
+            <button type="button" class="round" data-step="1" aria-label="Increase capacity"><svg><use href="#i-add"/></svg></button></div>
+          <div class="mint-box allocation"><h3>Current storage allocation</h3><dl><div><dt>Occupied</dt><dd>75 tons</dd></div><div><dt>Available</dt><dd><span data-draft="available">25</span> tons</dd></div><div><dt>Total</dt><dd><span data-draft="total">100</span> tons</dd></div></dl><p>Capacity should not be lower than the 75 tons currently occupied.</p></div>
+          <div class="actions"><button class="btn btn-primary btn-save"><svg><use href="#i-check"/></svg>Save changes</button><button type="button" class="btn btn-outline btn-cancel" data-action="reset">Cancel</button></div>
+        </form></div>
+    </section>
+
+    <!-- Settings: produce -->
+    <section class="view" data-view="produce" data-nav-key="settings" data-title="Accepted produce">
+      <header class="page-head"><p class="eyebrow">FACILITY SETTINGS</p><h1>Accepted produce</h1><p class="page-sub crumbs"><a href="#/facility">Riverside Cold Storage</a><span>/</span>Facility settings</p></header>
+      <div class="settings"><nav class="card settings-nav" data-active="produce"></nav>
+        <form class="card panel p-produce" id="produce-form" novalidate><h2>Choose accepted produce</h2><p class="panel-sub">Select the produce you accept for storage. Your selection is saved when you choose Save changes.</p>
+          <p class="draft-count" aria-live="polite">Selection draft · <span id="draft-count">4</span> selected</p>
+          <div class="produce-grid"></div>
+          <p class="published">Published selection: <span data-bind="published">Tomatoes, Lettuce, Maize</span></p>
+          <div class="actions"><button class="btn btn-primary btn-save"><svg><use href="#i-check"/></svg>Save changes</button><button type="button" class="btn btn-outline btn-cancel" data-action="reset">Cancel</button></div>
+        </form></div>
+    </section>
+
+    <!-- Settings: temperature -->
+    <section class="view" data-view="temperature" data-nav-key="settings" data-title="Temperature range">
+      <header class="page-head"><p class="eyebrow">FACILITY SETTINGS</p><h1>Temperature range</h1><p class="page-sub crumbs"><a href="#/facility">Riverside Cold Storage</a><span>/</span>Facility settings</p></header>
+      <div class="settings"><nav class="card settings-nav" data-active="temperature"></nav>
+        <form class="card panel p-temp" id="temp-form" novalidate><h2>Set the ideal temperature range</h2><p class="panel-sub">Define the storage conditions shown on your facility profile.</p>
+          <div class="pair"><label class="field"><span>Minimum temperature (°C)</span><input name="min" inputmode="text" data-rule="temperature"></label><label class="field"><span>Maximum temperature (°C)</span><input name="max" inputmode="text" data-rule="temperature"></label></div>
+          <div class="mint-box recommend"><svg><use href="#i-snow"/></svg><h3>Recommended: 0°C – 5°C</h3><p>Please take note of the recommended temperature when setting your range.</p></div>
+          <div class="actions"><button class="btn btn-primary btn-save"><svg><use href="#i-check"/></svg>Save changes</button><button type="button" class="btn btn-outline btn-cancel" data-action="reset">Cancel</button></div>
+        </form></div>
+    </section>
+
+    <!-- Settings: pricing -->
+    <section class="view" data-view="pricing" data-nav-key="settings" data-title="Storage pricing">
+      <header class="page-head"><p class="eyebrow">FACILITY SETTINGS</p><h1>Storage pricing</h1><p class="page-sub crumbs"><a href="#/facility">Riverside Cold Storage</a><span>/</span>Facility settings</p></header>
+      <div class="settings"><nav class="card settings-nav" data-active="pricing"></nav>
+        <form class="card panel p-price" id="price-form" novalidate><h2>Set your storage price</h2><p class="panel-sub">Define your weekly storage rate in Nigerian naira.</p>
+          <div class="pair"><label class="field"><span>New storage rate (₦)</span><input name="price" inputmode="numeric" data-rule="positive"></label>
+            <label class="field select"><span>Billing period</span><select name="period"><option value="week">Per week</option><option value="day">Per day</option><option value="month">Per month</option></select><svg><use href="#i-down"/></svg></label></div>
+          <div class="mint-box draft-price"><h3>Draft price: <span data-draft="price">₦10,000 / week</span></h3><p>Current published rate: <span data-bind="rate">₦15,000 / week</span></p><small>The new price will be visible to farmers when booking after you save your changes.</small></div>
+          <div class="actions"><button class="btn btn-primary btn-save"><svg><use href="#i-check"/></svg>Save changes</button><button type="button" class="btn btn-outline btn-cancel" data-action="reset">Cancel</button></div>
+        </form></div>
+    </section>
+
+    <!-- Availability -->
+    <section class="view" data-view="availability" data-nav-key="settings" data-title="Availability calendar">
+      <header class="page-head"><p class="eyebrow">FACILITY SETTINGS</p><h1>Availability calendar</h1><p class="page-sub">Set when Riverside Cold Storage is available for bookings.</p></header>
+      <div class="split split-cal">
+        <article class="card calendar">
+          <div class="cal-head"><button type="button" class="round" data-month="-1" aria-label="Previous month"><svg><use href="#i-left"/></svg></button><h2 id="cal-title" aria-live="polite"></h2><button type="button" class="round" data-month="1" aria-label="Next month"><svg><use href="#i-right"/></svg></button></div>
+          <div class="weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="days"></div>
+          <div class="legend"><span class="badge badge-green">Available</span><p>Select a day to review its availability.</p></div>
+        </article>
+        <form class="card day-panel" id="day-form">
+          <p class="hint">Selected date</p><h2 id="day-date"></h2><p class="muted" id="day-name"></p>
+          <button type="button" class="badge badge-green" id="day-toggle" title="Change availability"></button>
+          <div class="field readout"><span>Available capacity</span><output id="day-cap"></output></div>
+          <p class="muted day-help" id="day-help"></p>
+          <button class="btn btn-primary btn-block"><svg><use href="#i-check"/></svg>Save changes</button>
+          <button type="button" class="btn btn-outline btn-block" data-action="reset">Cancel</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Bookings -->
+    <section class="view" data-view="bookings" data-nav-key="bookings" data-title="Bookings">
+      <header class="page-head"><p class="eyebrow">OPERATOR WORKSPACE</p><h1>Bookings</h1><p class="page-sub">Review storage bookings, quantities and status for Riverside Cold Storage.</p></header>
+      <div class="toolbar">
+        <label class="field search"><span>Search bookings</span><input type="search" id="search" placeholder="Search booking ID or produce"></label>
+        <button type="button" class="btn btn-outline" data-menu="dates" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-calendar"/></svg><span id="date-label">All dates</span></button>
+        <button type="button" class="btn btn-outline" data-menu="filters" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-filter"/></svg><span id="filter-label">Filters</span></button>
+      </div>
+      <div class="tabs status-tabs" role="tablist"></div>
+      <article class="card booking-table"><h2>Facility bookings</h2>
+        <div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Produce</th><th>Quantity</th><th>Booking date</th><th>Status</th><th>Action</th></tr></thead><tbody id="booking-rows"></tbody></table></div>
+        <p class="count" id="booking-count" aria-live="polite"></p></article>
+    </section>
+
+    <!-- Occupancy -->
+    <section class="view" data-view="occupancy" data-nav-key="inventory" data-title="Occupancy">
+      <header class="page-head"><p class="eyebrow">OPERATOR WORKSPACE</p><h1>Occupancy</h1><p class="page-sub">Monitor how much storage is occupied and how much remains available.</p></header>
+      <div class="stats stats-3">
+        <article class="card stat neutral"><p>Total capacity</p><strong><span data-bind="capacity">100</span> tons</strong><small>Riverside Cold Storage</small></article>
+        <article class="card stat neutral"><p>Occupied</p><strong>75 tons</strong><small><span data-bind="percent">75</span>% of total capacity</small></article>
+        <article class="card stat neutral"><p>Available</p><strong><span data-bind="available">25</span> tons</strong><small><span data-bind="freePercent">25</span>% of total capacity</small></article>
+      </div>
+      <article class="card overview"><h2>Capacity overview</h2>
+        <div class="overview-top"><strong><span data-bind="percent">75</span>%</strong><p>75 / <span data-bind="capacity">100</span> tons<br>Currently occupied</p></div>
+        <div class="bar bar-xl"><i data-fill></i></div>
+        <div class="bar-labels"><span>Occupied · 75 tons</span><span data-offset>Available · <span data-bind="available">25</span> tons</span></div>
+        <p class="note-grey"><span data-bind="available">25</span> tons are available for new storage bookings.</p></article>
+      <div class="actions page-actions"><a class="btn btn-primary" href="#/capacity"><svg><use href="#i-box"/></svg>Manage capacity</a><a class="btn btn-outline" href="#/bookings"><svg><use href="#i-calendar"/></svg>View bookings</a></div>
+    </section>
+  </main>
+</div>
+
+<div class="menu" id="menu" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="dialog-actions"><button type="button" class="btn btn-primary" data-action="close-dialog">Close</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">ICE VAULT needs JavaScript to run.</p></noscript>
+<script src="js/script.js"></script>
+</body>
+</html>
