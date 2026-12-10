@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find cold rooms | Ice Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="notificate.css" />
+</head>
+<body>
+
+  <!-- ICON SPRITE (reused with <use href="#id">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></symbol>
+    <symbol id="i-bookings" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zM5 10v9h14v-9zm0-4v2h14V6z"/></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm0 7h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-payment" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h15a1 1 0 0 1 1 1v1H5a1 1 0 0 0 0 2h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm14 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6v4l-2 4v1h16v-1l-2-4V8a6 6 0 0 0-6-6zm-2 17a2 2 0 0 0 4 0z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16 16l5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.500z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h8a1 1 0 0 1 1 1v3h-2V5H6v14h6v-2h2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm11 5 5 4-5 4v-3h-6v-2h6z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="Ice Vault home">
+        <span class="brand-mark"><img src="images 2/ice vault small icon.png" height="50", width="50" alt=""></span>
+        <span class="brand-text">
+          <strong>ICE VAULT</strong>
+          <small>COLD STORAGE OPERATIONS</small>
+        </span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav" aria-label="Main">
+        <a href="farmer.html">Dashboard</a>
+        <a href="booking.html">Bookings</a>
+        <a href="storage.html">My storage</a>
+        <a href="#">Payment</a>
+        <a href="notificate.html">Notifications</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="user-card" href="#" data-page="profile">
+          <span class="avatar">KN</span>
+          <span><strong>Kaycee Naija</strong><small>Lagos, Nigeria</small></span>
+        </a>
+        <a class="logout" href="#" data-page="logout"><svg><use href="#i-logout"/></svg>Log Out</a>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">FARMER WORKSPACE</p>
+          <p class="topbar-greeting">Good morning, Kaycee</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-page="notifications" aria-label="Notifications">
+            <svg><use href="#i-bell"/></svg><span class="dot"></span>
+          </button>
+          <button class="avatar avatar-btn" data-page="profile" aria-label="Profile">KN</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <p class="eyebrow">FIND COLD ROOMS</p>
+        <div class="hero-row">
+          <div>
+            <h1>Store fresh. Sell at the right time.</h1>
+            <p class="sub">Compare verified cold storage by live capacity, dates, produce type and price.</p>
+          </div>
+          <p class="sub">Search covers Lagos and nearby farm clusters</p>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <form class="search" id="searchForm">
+          <label class="field field-grow">
+            <span>Location</span>
+            <input type="text" id="location" value="Lagos" />
+          </label>
+          <label class="field">
+            <span>Produce type</span>
+            <div class="select-wrap">
+              <select id="produce">
+                <option value="all">All produce</option>
+                <option>Tomatoes</option>
+                <option>Pepper</option>
+                <option>Onions</option>
+                <option>Leafy greens</option>
+                <option>Fruits</option>
+              </select>
+              <svg><use href="#i-chevron"/></svg>
+            </div>
+          </label>
+          <label class="field field-small">
+            <span>Crates</span>
+            <input type="number" id="crates" value="20" min="1" />
+          </label>
+          <button type="submit" class="btn btn-primary"><svg><use href="#i-search"/></svg>Search</button>
+          <button type="button" class="btn btn-soft" id="filterBtn" aria-expanded="false" aria-controls="filterPanel">Filters</button>
+        </form>
+
+        <!-- FILTER PANEL (hidden until Filters is clicked) -->
+        <div class="filter-panel" id="filterPanel" hidden>
+          <label class="check"><input type="checkbox" id="verifiedOnly" /> Verified only</label>
+          <label class="check">Max price / crate / day
+            <input type="number" id="maxPrice" placeholder="e.g. 300" min="0" />
+          </label>
+          <button type="button" class="link-btn" id="resetFilters">Reset filters</button>
+        </div>
+
+        <!-- RESULTS HEADER -->
+        <div class="results-head">
+          <h2>Available coldrooms</h2>
+          <div class="results-tools">
+            <div class="select-wrap select-small">
+              <select id="sort" aria-label="Sort results">
+                <option value="recommend">Recommend</option>
+                <option value="price">Lowest price</option>
+                <option value="rating">Top rated</option>
+                <option value="distance">Nearest</option>
+              </select>
+              <svg><use href="#i-chevron"/></svg>
+            </div>
+            <div class="toggle" role="tablist" aria-label="View">
+              <button type="button" class="active" data-view="list" role="tab" aria-selected="true">List</button>
+              <button type="button" data-view="map" role="tab" aria-selected="false">Map</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIST + MAP -->
+        <div class="results" id="results" data-view="list">
+          <div class="list" id="roomList" aria-live="polite"></div>
+
+          <aside class="map" id="map" aria-label="Map of cold rooms">
+            <span class="map-label" style="left:6%;top:12%">Mile 12</span>
+            <span class="map-label" style="left:68%;top:29%">Ketu</span>
+            <span class="map-label map-label-water" style="right:6%;bottom:6%">Lagos Lagoon</span>
+            <div class="map-water"></div>
+            <svg class="map-roads" viewBox="0 0 417 477" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 160 L417 300" />
+              <path d="M40 90 Q300 40 380 160 T400 330" />
+              <path d="M40 435 L380 295" />
+            </svg>
+            <div id="pins"></div>
+            <p class="map-count"><svg><use href="#i-pin"/></svg><span id="mapCount">3 cold rooms in this area</span></p>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="notificate.js"></script>
+</body>
+</html>

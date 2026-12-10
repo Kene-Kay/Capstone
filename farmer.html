@@ -11,7 +11,43 @@
 </head>
 
 <body>
-    <div class="hello-farmer-container">
+<div class="iv-layout">
+
+  <div class="iv-side">
+    <div>
+      <div class="iv-brand">
+        <img src="images 2/ice vault small icon.png" height="50", width="50" alt="Ice Vault logo" />
+        <div class="iv-brand-text">
+          <strong>ICE VAULT</strong>
+          <small>COLD STORAGE OPERATIONS</small>
+        </div>
+      </div>
+
+      <p class="iv-label">WORKSPACE</p>
+      <div class="iv-links">
+        <a href="farmer.html" class="iv-active">Dashboard</a>
+        <a href="booking.html">Bookings</a>
+        <a href="storage.html">My storage</a>
+        <a href="payment.html">Payment</a>
+        <a href="notificate.html">Notifications</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="iv-user">
+        <span class="iv-initials">KN</span>
+        <div>
+          <strong>Kaycee Naija</strong>
+          <small>Lagos, Nigeria</small>
+        </div>
+      </div>
+      <a href="login.html" class="iv-logout">Log Out</a>
+    </div>
+  </div>
+
+  <main class="iv-main">
+     <div class="hello-farmer-container">
         <img src="Images/dhm4.jpg" alt="Farmer" height="100" , width="100">
 
         <div class="Welcome">
@@ -22,18 +58,7 @@
             </div>
         </div>
 
-        <div class="nav-list">
-
-            <div>
-                <a href="booking.html">Bookings</a>
-                <a href="storage.html">Storage</a>
-                <a href="notification.html">Notification</a>
-                <a href="profile.html">Profile</a>
-
-            </div>
-        </div>
-
-
+        
     </div>
 
     <div class="booking-container">
@@ -82,8 +107,8 @@
             </div>
 
             <div class="view-detail-card">
-                <a href="notification.html">View Details</a>
-                <a href="booking.html">Extend Storage</a>
+                <a href="notificate.html">View Details</a>
+                <a class="book" href="booking.html">Extend Storage</a>
             </div>
         </div>
 
@@ -166,10 +191,8 @@
     el.textContent = name;
   });
 </script>
-</script>
-
-
-
+    
+  </main>
 
 </body>
 
