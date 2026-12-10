@@ -17,6 +17,18 @@ span{
   color: gray;
 }
 
+.nav-icon{
+  display: inline-block;
+  filter: grayscale(100%);
+  opacity: 0.75;
+  margin-right: 8px;
+  line-height: 1;
+}
+
+.icon-sm{
+  font-size: 18px;
+}
+
 .logout{
     display: inline-block;
     background-color: limegreen;
